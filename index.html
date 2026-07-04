@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sharnam — Satpuli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pine: #2d4a2d;
+    --pine-light: #3d6b3d;
+    --sage: #7a9e7e;
+    --cream: #f5f0e8;
+    --warm: #e8dcc8;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --mist: #b8cfc0;
+    --charcoal: #1a1a1a;
+    --text: #2c2c2c;
+    --snow: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(29, 42, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300;
+    color: var(--gold-light); letter-spacing: 0.08em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+  .nav-links a {
+    color: var(--mist); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-book-btn {
+    background: var(--gold); color: var(--charcoal) !important;
+    padding: 0.6rem 1.5rem; font-weight: 400 !important;
+    border-radius: 1px; transition: background 0.3s !important;
+  }
+  .nav-book-btn:hover { background: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1a2e1a 0%, #2d4a2d 40%, #3a5a4a 70%, #5a7a6a 100%);
+  }
+  .hero-mountains {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    pointer-events: none;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(15,25,15,0.3) 0%, rgba(15,25,15,0.1) 50%, rgba(15,25,15,0.6) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; color: var(--cream);
+    padding: 0 2rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 1.5rem;
+    animation: fadeUp 1s ease 0.3s both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.0;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.3rem;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle {
+    font-size: 1rem; font-weight: 200; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--mist);
+    margin-bottom: 1rem;
+    animation: fadeUp 1s ease 0.7s both;
+  }
+  .hero-loc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; color: var(--sage);
+    margin-bottom: 3rem;
+    animation: fadeUp 1s ease 0.85s both;
+  }
+  .hero-cta {
+    animation: fadeUp 1s ease 1s both;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--gold); color: var(--charcoal);
+    padding: 1rem 3rem; font-size: 0.8rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; font-weight: 400;
+    border: none; cursor: pointer;
+    transition: all 0.3s; border-radius: 1px;
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 1rem 3rem; font-size: 0.8rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; font-weight: 400;
+    background: transparent; cursor: pointer;
+    transition: all 0.3s; border-radius: 1px;
+    margin-left: 1rem;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    z-index: 2; text-align: center; color: var(--mist);
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint::after {
+    content: ''; display: block; width: 1px; height: 40px;
+    background: var(--gold); margin: 0.6rem auto 0;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.15; color: var(--pine);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+  .section-body {
+    font-size: 1rem; line-height: 1.85; color: #555;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto;
+    padding: 7rem 3rem;
+  }
+  .about-visual {
+    position: relative; height: 520px;
+  }
+  .about-card {
+    position: absolute; border-radius: 2px; overflow: hidden;
+  }
+  .about-card-main {
+    inset: 0 0 80px 0;
+    background: linear-gradient(135deg, #2d4a2d 0%, #4a7a5a 50%, #6a9a7a 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-card-accent {
+    bottom: 0; right: 30px; width: 60%; height: 100px;
+    background: var(--gold);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-stat {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300;
+    color: var(--charcoal);
+    text-align: center;
+  }
+  .about-stat span { display: block; font-size: 0.7rem; letter-spacing: 0.15em; font-family: 'Jost', sans-serif; text-transform: uppercase; color: #555; margin-top: 0.2rem; }
+  .about-mountain-svg { width: 100%; height: 100%; }
+
+  /* ── FEATURES ── */
+  .features-section {
+    background: var(--pine);
+    padding: 7rem 3rem;
+  }
+  .features-inner { max-width: 1200px; margin: 0 auto; }
+  .features-header { text-align: center; margin-bottom: 4rem; }
+  .features-header .section-label { color: var(--sage); }
+  .features-header .section-title { color: var(--cream); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; background: rgba(255,255,255,0.08);
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.04);
+    padding: 2.5rem 2rem; text-align: center;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .feature-card:hover { background: rgba(255,255,255,0.09); }
+  .feature-icon {
+    font-size: 2.2rem; margin-bottom: 1.2rem; display: block;
+  }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--gold-light);
+    margin-bottom: 0.7rem;
+  }
+  .feature-desc { font-size: 0.85rem; color: var(--mist); line-height: 1.7; }
+
+  /* ── ROOMS ── */
+  .rooms-section { max-width: 1200px; margin: 0 auto; padding: 7rem 3rem; }
+  .rooms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+  .room-card {
+    background: var(--snow); border-radius: 2px; overflow: hidden;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .room-card:hover { transform: translateY(-4px); box-shadow: 0 12px 50px rgba(0,0,0,0.12); }
+  .room-visual {
+    height: 280px; position: relative; overflow: hidden;
+  }
+  .room-visual svg { width: 100%; height: 100%; }
+  .room-badge {
+    position: absolute; top: 1.2rem; left: 1.2rem;
+    background: var(--gold); color: var(--charcoal);
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border-radius: 1px;
+  }
+  .room-info { padding: 2rem; }
+  .room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 400; color: var(--pine);
+    margin-bottom: 0.5rem;
+  }
+  .room-desc { font-size: 0.88rem; color: #666; line-height: 1.7; margin-bottom: 1.5rem; }
+  .room-amenities {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem;
+  }
+  .amenity-tag {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: var(--warm); color: var(--pine);
+    padding: 0.3rem 0.8rem; border-radius: 1px;
+  }
+  .room-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--warm); padding-top: 1.5rem;
+  }
+  .room-price { font-family: 'Cormorant Garamond', serif; }
+  .room-price .price-num { font-size: 2rem; color: var(--pine); }
+  .room-price .price-per { font-size: 0.75rem; color: #888; }
+
+  /* Common Areas */
+  .common-section {
+    background: var(--warm); padding: 7rem 3rem;
+  }
+  .common-inner { max-width: 1200px; margin: 0 auto; }
+  .common-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    margin-top: 3rem;
+  }
+  .common-card {
+    background: var(--snow); padding: 3rem; border-radius: 2px;
+    position: relative; overflow: hidden;
+  }
+  .common-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: var(--gold);
+  }
+  .common-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+  .common-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--pine); margin-bottom: 0.8rem;
+  }
+  .common-desc { font-size: 0.9rem; color: #666; line-height: 1.75; }
+
+  /* ── AVAILABILITY CALENDAR ── */
+  .calendar-section { padding: 7rem 3rem; background: var(--cream); }
+  .calendar-inner { max-width: 1000px; margin: 0 auto; }
+  .calendar-header { text-align: center; margin-bottom: 3rem; }
+  .cal-controls {
+    display: flex; justify-content: center; gap: 2rem;
+    margin-bottom: 2rem; align-items: center;
+  }
+  .cal-nav {
+    background: none; border: 1px solid var(--pine);
+    color: var(--pine); width: 38px; height: 38px;
+    font-size: 1rem; cursor: pointer; border-radius: 1px;
+    transition: all 0.2s;
+  }
+  .cal-nav:hover { background: var(--pine); color: var(--cream); }
+  .cal-month-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--pine); min-width: 200px; text-align: center;
+  }
+  .cal-room-tabs {
+    display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 2rem;
+  }
+  .cal-tab {
+    padding: 0.5rem 1.5rem; font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer; border-radius: 1px;
+    border: 1px solid var(--sage); color: var(--sage);
+    background: none; transition: all 0.2s;
+  }
+  .cal-tab.active { background: var(--pine); border-color: var(--pine); color: var(--cream); }
+  .calendars-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  }
+  .single-cal { background: var(--snow); border-radius: 2px; padding: 1.5rem; box-shadow: 0 2px 15px rgba(0,0,0,0.06); }
+  .cal-room-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--pine); margin-bottom: 1rem; text-align: center;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-day-header {
+    text-align: center; font-size: 0.65rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--sage);
+    padding: 0.4rem 0;
+  }
+  .cal-day {
+    text-align: center; padding: 0.5rem 0.2rem;
+    font-size: 0.8rem; border-radius: 1px; cursor: default;
+    transition: background 0.2s;
+  }
+  .cal-day.empty { background: transparent; }
+  .cal-day.available { background: #e8f5e9; color: #2d6a2d; cursor: pointer; }
+  .cal-day.available:hover { background: #c8e6c9; }
+  .cal-day.booked { background: #ffebee; color: #c62828; text-decoration: line-through; }
+  .cal-day.selected { background: var(--gold); color: var(--charcoal); font-weight: 500; }
+  .cal-day.today { border: 1px solid var(--gold); }
+  .cal-legend {
+    display: flex; gap: 1.5rem; justify-content: center;
+    margin-top: 1.5rem; font-size: 0.75rem; color: #666;
+  }
+  .leg { display: flex; align-items: center; gap: 0.4rem; }
+  .leg-dot { width: 12px; height: 12px; border-radius: 1px; }
+  .leg-avail { background: #e8f5e9; border: 1px solid #c8e6c9; }
+  .leg-booked { background: #ffebee; border: 1px solid #ffcdd2; }
+  .leg-sel { background: var(--gold); }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--pine); padding: 4rem 3rem;
+    text-align: center;
+  }
+  .contact-strip h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--cream); margin-bottom: 0.5rem;
+  }
+  .contact-strip p { color: var(--mist); margin-bottom: 2rem; font-size: 0.9rem; }
+  .contact-phone {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; color: var(--gold-light);
+    text-decoration: none; display: block; margin-bottom: 2rem;
+  }
+  .contact-phone:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: var(--mist);
+    padding: 3rem; text-align: center;
+  }
+  footer .foot-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--gold-light); margin-bottom: 0.8rem;
+  }
+  footer p { font-size: 0.78rem; color: #777; letter-spacing: 0.05em; }
+
+  /* ── BOOKING MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(10, 20, 10, 0.75);
+    backdrop-filter: blur(6px);
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; padding: 2rem 1rem; }
+  .modal {
+    background: var(--snow); max-width: 780px; width: 100%;
+    border-radius: 2px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.3);
+    animation: modalIn 0.4s ease;
+    margin-top: 4rem;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-header {
+    background: var(--pine); padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--cream); font-weight: 300;
+  }
+  .modal-header p { font-size: 0.8rem; color: var(--sage); margin-top: 0.2rem; }
+  .modal-close {
+    background: none; border: 1px solid rgba(255,255,255,0.2);
+    color: var(--cream); width: 36px; height: 36px;
+    font-size: 1.1rem; cursor: pointer; border-radius: 1px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.1); }
+  .modal-body { padding: 2.5rem; }
+
+  /* Progress bar */
+  .booking-progress {
+    display: flex; gap: 0; margin-bottom: 2.5rem;
+    border-radius: 1px; overflow: hidden;
+    border: 1px solid var(--warm);
+  }
+  .prog-step {
+    flex: 1; text-align: center; padding: 0.8rem;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #aaa; background: var(--cream); border-right: 1px solid var(--warm);
+    transition: all 0.3s;
+  }
+  .prog-step:last-child { border-right: none; }
+  .prog-step.active { background: var(--pine); color: var(--cream); }
+  .prog-step.done { background: var(--sage); color: var(--snow); }
+
+  /* Booking pages */
+  .booking-page { display: none; }
+  .booking-page.active { display: block; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.2rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  label {
+    display: block; font-size: 0.72rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--pine);
+    margin-bottom: 0.5rem; font-weight: 400;
+  }
+  input, select, textarea {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid #ddd; border-radius: 1px;
+    font-family: 'Jost', sans-serif; font-size: 0.9rem;
+    color: var(--text); background: var(--cream);
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--pine);
+  }
+  textarea { resize: vertical; min-height: 100px; }
+
+  .room-select-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+  .room-select-card {
+    border: 2px solid #ddd; border-radius: 2px; padding: 1.5rem;
+    cursor: pointer; transition: all 0.2s; position: relative;
+  }
+  .room-select-card.chosen { border-color: var(--pine); background: rgba(45,74,45,0.04); }
+  .room-select-card h4 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+    color: var(--pine); margin-bottom: 0.3rem;
+  }
+  .room-select-card p { font-size: 0.8rem; color: #777; }
+  .room-select-card .rsc-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--gold);
+    margin-top: 0.5rem;
+  }
+  .chosen-tick {
+    display: none; position: absolute; top: 0.8rem; right: 0.8rem;
+    background: var(--pine); color: white;
+    width: 22px; height: 22px; border-radius: 50%;
+    font-size: 0.7rem; line-height: 22px; text-align: center;
+  }
+  .room-select-card.chosen .chosen-tick { display: block; }
+
+  /* Summary box */
+  .booking-summary {
+    background: var(--cream); border: 1px solid var(--warm);
+    border-radius: 2px; padding: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .booking-summary h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--pine); margin-bottom: 1rem;
+  }
+  .sum-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem; margin-bottom: 0.5rem; color: #555;
+  }
+  .sum-total {
+    border-top: 1px solid #ddd; margin-top: 0.8rem; padding-top: 0.8rem;
+    font-weight: 500; color: var(--pine) !important;
+    font-size: 1rem !important;
+  }
+
+  .modal-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 2.5rem; border-top: 1px solid var(--warm);
+    background: var(--cream);
+  }
+  .btn-back {
+    background: none; border: 1px solid #bbb; color: #666;
+    padding: 0.8rem 2rem; font-size: 0.78rem;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; border-radius: 1px; transition: all 0.2s;
+    font-family: 'Jost', sans-serif;
+  }
+  .btn-back:hover { border-color: var(--pine); color: var(--pine); }
+  .btn-next {
+    background: var(--pine); color: var(--cream);
+    padding: 0.8rem 2.5rem; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; border-radius: 1px; border: none;
+    transition: all 0.2s; font-family: 'Jost', sans-serif;
+  }
+  .btn-next:hover { background: var(--pine-light); }
+  .btn-confirm {
+    background: var(--gold); color: var(--charcoal);
+    padding: 0.8rem 2.5rem; font-size: 0.78rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; border-radius: 1px; border: none;
+    transition: all 0.2s; font-family: 'Jost', sans-serif; font-weight: 500;
+  }
+  .btn-confirm:hover { background: var(--gold-light); }
+
+  /* Success state */
+  .booking-success {
+    text-align: center; padding: 3rem 2rem;
+  }
+  .success-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+  .booking-success h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; color: var(--pine); margin-bottom: 0.8rem;
+  }
+  .booking-success p { color: #666; font-size: 0.9rem; line-height: 1.7; }
+  .booking-success .conf-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--gold);
+    margin: 1rem 0;
+  }
+
+  /* ── MOBILE HAMBURGER ── */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    background: none; border: none; cursor: pointer; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--cream); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .mobile-menu {
+    display: none; position: fixed; top: 60px; left: 0; right: 0;
+    background: rgba(20,35,20,0.98); backdrop-filter: blur(10px);
+    z-index: 99; padding: 1.5rem 2rem; flex-direction: column; gap: 1rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--mist); text-decoration: none;
+    font-size: 0.9rem; letter-spacing: 0.1em; padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu .mob-book {
+    background: var(--gold); color: var(--charcoal) !important;
+    text-align: center; padding: 0.9rem !important;
+    border-bottom: none !important; border-radius: 1px; margin-top: 0.5rem;
+  }
+
+  /* ── RESPONSIVE BREAKPOINTS ── */
+  @media (max-width: 900px) {
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .rooms-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; gap: 2rem; padding: 5rem 2rem; }
+    .about-visual { height: 280px; order: -1; }
+    .calendars-wrapper { grid-template-columns: 1fr; }
+    .common-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { padding: 0.9rem 1.2rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    /* Hero */
+    .hero { height: 100svh; }
+    .hero-title { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+    .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.2em; }
+    .hero-subtitle { font-size: 0.78rem; letter-spacing: 0.12em; }
+    .hero-loc { font-size: 0.95rem; }
+    .hero-cta { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+    .btn-outline { margin-left: 0; }
+    .btn-primary, .btn-outline { padding: 0.9rem 2rem; font-size: 0.75rem; width: 100%; max-width: 260px; text-align: center; }
+
+    /* Sections */
+    .features-section { padding: 4rem 1.2rem; }
+    .features-grid { grid-template-columns: 1fr 1fr; gap: 1px; }
+    .feature-card { padding: 1.8rem 1.2rem; }
+    .feature-icon { font-size: 1.8rem; }
+    .feature-title { font-size: 1rem; }
+    .feature-desc { font-size: 0.8rem; }
+
+    /* Rooms */
+    .rooms-section { padding: 4rem 1.2rem; }
+    .rooms-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .room-visual { height: 220px; }
+    .room-info { padding: 1.4rem; }
+    .room-footer { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .room-footer .btn-primary { width: 100%; text-align: center; max-width: none; padding: 0.9rem; }
+
+    /* Common areas */
+    .common-section { padding: 4rem 1.2rem; }
+    .common-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .common-card { padding: 2rem 1.5rem; }
+
+    /* Calendar */
+    .calendar-section { padding: 4rem 1.2rem; }
+    .calendars-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
+    .cal-controls { gap: 1rem; }
+    .cal-month-label { font-size: 1.3rem; min-width: 160px; }
+    .cal-day { font-size: 0.75rem; padding: 0.4rem 0.1rem; }
+
+    /* About */
+    .about { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.2rem; }
+    .about-visual { height: 250px; order: -1; }
+    .about-card-accent { right: 10px; width: 50%; }
+    .section-title { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+
+    /* Contact */
+    .contact-strip { padding: 3rem 1.5rem; }
+    .contact-strip h3 { font-size: 1.6rem; }
+    .contact-phone { font-size: 1.9rem; }
+    .contact-strip .btn-primary { width: 100%; max-width: 300px; text-align: center; }
+
+    /* Footer */
+    footer { padding: 2rem 1.5rem; }
+
+    /* Modal */
+    .modal-overlay.open { padding: 0; align-items: flex-end; }
+    .modal {
+      margin-top: 0; border-radius: 12px 12px 0 0;
+      max-height: 95svh; display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header { padding: 1.2rem 1.5rem; }
+    .modal-header h2 { font-size: 1.4rem; }
+    .modal-body { padding: 1.2rem 1.5rem; overflow-y: auto; flex: 1; }
+    .modal-footer { padding: 1rem 1.5rem; flex-shrink: 0; }
+    .booking-progress { margin-bottom: 1.5rem; }
+    .prog-step { font-size: 0.6rem; padding: 0.6rem 0.3rem; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .room-select-cards { grid-template-columns: 1fr; }
+    .pay-mode-toggle { grid-template-columns: 1fr 1fr; }
+    .pay-mode-btn .pm-amount { font-size: 1.1rem; }
+    .btn-pay { font-size: 0.75rem; padding: 0.8rem 1.2rem; width: 100%; justify-content: center; }
+    .btn-next, .btn-back { font-size: 0.72rem; padding: 0.8rem 1.2rem; }
+    .booking-success { padding: 2rem 1rem; }
+    .success-icon { font-size: 3rem; }
+
+    /* Room select card in modal */
+    .room-select-card { padding: 1rem; }
+    .room-select-card h4 { font-size: 1rem; }
+  }
+
+  @media (max-width: 400px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2.2rem; }
+    .nav-logo { font-size: 1.2rem; }
+    .cal-legend { flex-direction: column; align-items: center; gap: 0.5rem; }
+  }
+
+  /* Parallax lines */
+  .deco-line {
+    height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0; opacity: 0.4;
+  }
+
+  /* ── RAZORPAY / PAYMENT STYLES ── */
+  .pay-mode-toggle {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border: 1px solid var(--warm); border-radius: 2px; overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .pay-mode-btn {
+    padding: 1rem; text-align: center; cursor: pointer;
+    border: none; background: var(--cream); font-family: 'Jost', sans-serif;
+    transition: all 0.2s; border-right: 1px solid var(--warm);
+  }
+  .pay-mode-btn:last-child { border-right: none; }
+  .pay-mode-btn.active { background: var(--pine); color: var(--cream); }
+  .pay-mode-btn .pm-label {
+    display: block; font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 400; margin-bottom: 0.2rem;
+  }
+  .pay-mode-btn .pm-amount {
+    display: block; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+  }
+  .pay-mode-btn .pm-note {
+    display: block; font-size: 0.7rem; color: #888; margin-top: 0.15rem;
+  }
+  .pay-mode-btn.active .pm-note { color: var(--mist); }
+  .rzp-info-box {
+    background: #f0f8f4; border: 1px solid #b8ddc8;
+    border-radius: 2px; padding: 1rem 1.2rem; margin-bottom: 1.2rem;
+    font-size: 0.82rem; color: #2d4a2d; line-height: 1.6;
+  }
+  .rzp-info-box strong { font-weight: 500; }
+  .rzp-methods {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.6rem;
+  }
+  .rzp-method-tag {
+    font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    background: white; border: 1px solid #b8ddc8; color: #2d6a4a;
+    padding: 0.2rem 0.6rem; border-radius: 1px;
+  }
+  .rzp-secure-badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.72rem; color: #888; margin-top: 1rem;
+  }
+  .rzp-secure-badge::before {
+    content: '🔒'; font-size: 0.9rem;
+  }
+  .btn-pay {
+    background: #528FF0; color: white;
+    padding: 0.9rem 2.5rem; font-size: 0.82rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; border-radius: 2px; border: none;
+    transition: all 0.2s; font-family: 'Jost', sans-serif; font-weight: 400;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .btn-pay:hover { background: #3a7ae0; transform: translateY(-1px); }
+  .btn-pay:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .rzp-logo-inline {
+    font-size: 0.68rem; background: white; color: #528FF0;
+    padding: 0.15rem 0.4rem; border-radius: 2px; font-weight: 600;
+    letter-spacing: 0;
+  }
+  .spinner {
+    width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white; border-radius: 50%;
+    animation: spin 0.8s linear infinite; display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .payment-status-bar {
+    display: none; align-items: center; gap: 0.8rem;
+    background: var(--cream); border: 1px solid var(--warm);
+    border-radius: 2px; padding: 0.8rem 1rem; margin-bottom: 1rem;
+    font-size: 0.82rem; color: var(--pine);
+  }
+  .payment-status-bar.visible { display: flex; }
+  .conf-tag {
+    display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.25rem 0.7rem; border-radius: 1px;
+    background: #e8f5e9; color: #2d6a2d; border: 1px solid #c8e6c9;
+    margin-left: 0.4rem;
+  }
+  .conf-tag.pending { background: #fff8e1; color: #5d4037; border-color: #ffe082; }
+  .conf-tag.failed { background: #ffebee; color: #c62828; border-color: #ffcdd2; }
+
+  /* ── WHATSAPP BALLOON ── */
+  .wa-balloon {
+    position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
+  }
+  .wa-chat-box {
+    background: white; border-radius: 12px 12px 0 12px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+    width: 300px; overflow: hidden;
+    transform: scale(0.85) translateY(10px);
+    transform-origin: bottom right;
+    opacity: 0; pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .wa-chat-box.open {
+    transform: scale(1) translateY(0);
+    opacity: 1; pointer-events: all;
+  }
+  .wa-chat-header {
+    background: #075e54; padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .wa-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: #25d366; display: flex; align-items: center;
+    justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+  }
+  .wa-chat-header-info { flex: 1; }
+  .wa-chat-header-info strong { display: block; color: white; font-size: 0.9rem; }
+  .wa-chat-header-info span { font-size: 0.72rem; color: #b2dfdb; }
+  .wa-chat-close {
+    background: none; border: none; color: rgba(255,255,255,0.7);
+    font-size: 1.2rem; cursor: pointer; line-height: 1; padding: 0 0.2rem;
+  }
+  .wa-chat-close:hover { color: white; }
+  .wa-chat-body { background: #ece5dd; padding: 1rem; min-height: 100px; }
+  .wa-bubble {
+    background: white; border-radius: 8px 8px 8px 0;
+    padding: 0.7rem 0.9rem; font-size: 0.83rem; line-height: 1.55;
+    color: #333; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    max-width: 90%; margin-bottom: 0.5rem; position: relative;
+  }
+  .wa-bubble::before {
+    content: ''; position: absolute; left: -6px; top: 0;
+    border: 6px solid transparent; border-right-color: white;
+    border-top: 0; border-bottom: 8px solid transparent;
+  }
+  .wa-bubble-time {
+    font-size: 0.65rem; color: #999; text-align: right; margin-top: 0.2rem;
+  }
+  .wa-chat-input-row {
+    background: #f0f0f0; padding: 0.7rem 1rem;
+    display: flex; gap: 0.5rem; align-items: center;
+  }
+  .wa-chat-input {
+    flex: 1; border: none; border-radius: 20px; padding: 0.55rem 1rem;
+    font-size: 0.83rem; font-family: 'Jost', sans-serif;
+    outline: none; background: white;
+  }
+  .wa-send-btn {
+    background: #075e54; color: white;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s; flex-shrink: 0;
+  }
+  .wa-send-btn:hover { background: #128c7e; }
+  .wa-fab {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #25d366; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    transition: all 0.3s; position: relative;
+  }
+  .wa-fab:hover { background: #20bd5a; transform: scale(1.08); }
+  .wa-fab svg { width: 32px; height: 32px; fill: white; }
+  .wa-fab-pulse {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: rgba(37,211,102,0.4);
+    animation: waPulse 2s ease-out infinite;
+  }
+  .wa-notif {
+    position: absolute; top: -4px; right: -4px;
+    background: #ff3b30; color: white; border-radius: 50%;
+    width: 20px; height: 20px; font-size: 0.65rem;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; border: 2px solid white;
+  }
+  @keyframes waPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @media (max-width: 768px) {
+    .wa-balloon { bottom: 1.2rem; right: 1.2rem; }
+    .wa-chat-box { width: calc(100vw - 2.4rem); }
+    .wa-fab { width: 52px; height: 52px; }
+  }
+</style>
+
+<!-- Razorpay Checkout SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">The Sharnam</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#availability">Availability</a>
+    <a href="tel:9899400178">📞 9899400178</a>
+    <a href="tel:9899700128">📞 9899700128</a>
+    <a href="#" class="nav-book-btn" onclick="openBooking();return false;">Book Stay</a>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#rooms" onclick="closeMenu()">Rooms</a>
+  <a href="#availability" onclick="closeMenu()">Availability</a>
+  <a href="tel:9899400178">📞 +91 98994 00178</a>
+  <a href="#" class="mob-book" onclick="closeMenu();openBooking();return false;">Book Your Stay</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <!-- SVG mountain scene -->
+  <svg class="hero-mountains" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Stars -->
+    <circle cx="200" cy="60" r="1.5" fill="white" opacity="0.7"/>
+    <circle cx="450" cy="30" r="1" fill="white" opacity="0.5"/>
+    <circle cx="700" cy="50" r="2" fill="white" opacity="0.6"/>
+    <circle cx="950" cy="20" r="1" fill="white" opacity="0.8"/>
+    <circle cx="1150" cy="45" r="1.5" fill="white" opacity="0.5"/>
+    <circle cx="1350" cy="35" r="1" fill="white" opacity="0.7"/>
+    <circle cx="80" cy="100" r="1" fill="white" opacity="0.4"/>
+    <circle cx="320" cy="80" r="1.5" fill="white" opacity="0.6"/>
+    <circle cx="570" cy="70" r="1" fill="white" opacity="0.5"/>
+    <circle cx="820" cy="90" r="2" fill="white" opacity="0.4"/>
+    <circle cx="1060" cy="65" r="1" fill="white" opacity="0.7"/>
+    <circle cx="1280" cy="85" r="1.5" fill="white" opacity="0.5"/>
+    <!-- Snow peaks (back) -->
+    <polygon points="0,280 180,80 360,200 0,280" fill="#e8f5e9" opacity="0.15"/>
+    <polygon points="200,300 450,60 700,220 200,300" fill="#f0f8f0" opacity="0.12"/>
+    <polygon points="600,320 900,40 1200,240 600,320" fill="#e0f0e8" opacity="0.18"/>
+    <polygon points="900,310 1150,80 1440,260 900,310" fill="#f0f8f0" opacity="0.12"/>
+    <polygon points="1100,330 1350,100 1440,300 1100,330" fill="#e8f5e9" opacity="0.1"/>
+    <!-- Snow caps -->
+    <polygon points="180,80 210,120 150,120" fill="white" opacity="0.5"/>
+    <polygon points="450,60 490,115 410,115" fill="white" opacity="0.6"/>
+    <polygon points="900,40 950,120 850,120" fill="white" opacity="0.55"/>
+    <polygon points="1150,80 1185,130 1115,130" fill="white" opacity="0.5"/>
+    <!-- Valley / foreground hills -->
+    <path d="M0,380 Q200,290 400,340 Q600,380 800,320 Q1000,260 1200,330 Q1350,370 1440,340 L1440,400 L0,400Z" fill="#1a2e1a" opacity="0.9"/>
+    <path d="M0,400 Q300,360 600,380 Q900,400 1200,370 Q1350,358 1440,375 L1440,400 L0,400Z" fill="#0f1f0f" opacity="0.8"/>
+    <!-- Pine trees silhouette -->
+    <g fill="#0f1f0f" opacity="0.95">
+      <!-- Left trees -->
+      <polygon points="30,380 50,320 70,380"/>
+      <polygon points="60,380 80,330 100,380"/>
+      <polygon points="85,380 105,310 125,380"/>
+      <polygon points="110,380 130,325 150,380"/>
+      <!-- Right trees -->
+      <polygon points="1280,380 1300,315 1320,380"/>
+      <polygon points="1310,380 1330,325 1350,380"/>
+      <polygon points="1360,380 1380,310 1400,380"/>
+      <polygon points="1390,380 1410,330 1430,380"/>
+      <!-- Mid trees -->
+      <polygon points="600,380 620,340 640,380"/>
+      <polygon points="640,380 660,350 680,380"/>
+    </g>
+  </svg>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">300 Gaz · Satpuli, Uttarakhand</p>
+    <h1 class="hero-title">The<br><em>Sharnam</em></h1>
+    <p class="hero-subtitle">Where the mountains meet your silence</p>
+    <p class="hero-loc">Your sanctuary from the chaos of Delhi NCR</p>
+    <div class="hero-cta">
+      <a class="btn-primary" href="#" onclick="openBooking();return false;">Book Your Stay</a>
+      <a class="btn-outline" href="#rooms">Explore Rooms</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ABOUT -->
+<div style="max-width:1200px;margin:0 auto" id="about">
+  <div class="about">
+    <div class="about-visual">
+      <div class="about-card about-card-main">
+        <svg viewBox="0 0 400 350" xmlns="http://www.w3.org/2000/svg" class="about-mountain-svg">
+          <!-- Sky -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1a3a2a"/>
+              <stop offset="100%" stop-color="#4a7a5a"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="350" fill="url(#skyGrad)"/>
+          <!-- Sun -->
+          <circle cx="300" cy="80" r="35" fill="#fff5c0" opacity="0.85"/>
+          <circle cx="300" cy="80" r="28" fill="#fff5a0"/>
+          <!-- Mountains -->
+          <polygon points="0,200 100,60 200,180 0,200" fill="#2d5a3a"/>
+          <polygon points="80,200 220,30 350,180 80,200" fill="#3d6b4a"/>
+          <polygon points="200,220 320,80 430,200 200,220" fill="#4a7a5a"/>
+          <!-- Snow -->
+          <polygon points="100,60 115,95 85,95" fill="white" opacity="0.9"/>
+          <polygon points="220,30 242,80 198,80" fill="white" opacity="0.95"/>
+          <polygon points="320,80 338,115 302,115" fill="white" opacity="0.9"/>
+          <!-- Greenery -->
+          <rect x="0" y="195" width="400" height="155" fill="#2d4a2d"/>
+          <ellipse cx="60" cy="195" rx="50" ry="25" fill="#3d6b3a"/>
+          <ellipse cx="160" cy="200" rx="60" ry="22" fill="#4a7a4a"/>
+          <ellipse cx="280" cy="195" rx="55" ry="26" fill="#3d6b3a"/>
+          <ellipse cx="380" cy="198" rx="45" ry="20" fill="#4a7a4a"/>
+          <!-- House -->
+          <rect x="165" y="230" width="70" height="50" fill="#c8a870"/>
+          <polygon points="155,230 235,230 195,200" fill="#a07050"/>
+          <rect x="180" y="245" width="15" height="20" fill="#6a4030"/>
+          <rect x="205" y="248" width="20" height="12" fill="#87ceeb" opacity="0.7"/>
+          <!-- Fence -->
+          <line x1="120" y1="275" x2="280" y2="275" stroke="#a07050" stroke-width="2"/>
+          <line x1="130" y1="265" x2="130" y2="280" stroke="#a07050" stroke-width="2"/>
+          <line x1="155" y1="265" x2="155" y2="280" stroke="#a07050" stroke-width="2"/>
+          <line x1="245" y1="265" x2="245" y2="280" stroke="#a07050" stroke-width="2"/>
+          <line x1="270" y1="265" x2="270" y2="280" stroke="#a07050" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="about-card about-card-accent">
+        <div class="about-stat">
+          300 <span>Gaz Estate</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">About The Property</p>
+      <h2 class="section-title">A 300-gaz haven<br><em>above the world</em></h2>
+      <p class="section-body">
+        Perched in the verdant hills of Satpuli, Uttarakhand, The Sharnam is a meticulously curated retreat spanning 300 gaz of lush green land — with unobstructed views of the snow-capped Himalayan peaks.
+        <br><br>
+        Just a scenic 6–7 hour drive from Delhi NCR, trade your daily commute for mountain air, chirping birds, and a horizon painted with peaks. Ideal for couples, close friends, or small families seeking genuine disconnect.
+      </p>
+      <br>
+      <div style="display:flex;gap:2rem;margin-top:1rem">
+        <div style="text-align:center">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--pine)">2</p>
+          <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#888">Private Rooms</p>
+        </div>
+        <div style="text-align:center">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--pine)">300</p>
+          <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#888">Gaz Estate</p>
+        </div>
+        <div style="text-align:center">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--pine)">∞</p>
+          <p style="font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:#888">Mountain Views</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="deco-line"></div>
+
+<!-- FEATURES -->
+<div class="features-section">
+  <div class="features-inner">
+    <div class="features-header">
+      <p class="section-label" style="color:var(--sage)">Why Choose Us</p>
+      <h2 class="section-title" style="color:var(--cream)">Everything you need to<br><em style="color:var(--sage)">truly escape</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🏔️</span>
+        <h3 class="feature-title">Himalayan Panorama</h3>
+        <p class="feature-desc">Wake up to unobstructed views of snow-capped peaks from your room. Nature's greatest spectacle, every morning.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌿</span>
+        <h3 class="feature-title">Lush Green Grounds</h3>
+        <p class="feature-desc">300 gaz of manicured greenery surrounds the property. Sit under the trees, listen to silence, breathe real air.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚗</span>
+        <h3 class="feature-title">Close to Delhi NCR</h3>
+        <p class="feature-desc">Just 6–7 hours by road from the capital. Weekend getaway without lengthy flights or planning.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🤫</span>
+        <h3 class="feature-title">Total Serenity</h3>
+        <p class="feature-desc">No honking, no hustle. Only birdsong, mountain breeze, and the luxury of unhurried time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ROOMS -->
+<div class="rooms-section" id="rooms">
+  <p class="section-label">Accommodation</p>
+  <h2 class="section-title">Two rooms,<br><em>infinite peace</em></h2>
+  <div class="rooms-grid">
+    <!-- Room 1 -->
+    <div class="room-card">
+      <div class="room-visual">
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roomGrad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7fa87a"/>
+              <stop offset="100%" stop-color="#4a7a5a"/>
+            </linearGradient>
+          </defs>
+          <!-- Window view -->
+          <rect width="500" height="280" fill="#f5e8d0"/>
+          <!-- Window -->
+          <rect x="30" y="30" width="200" height="140" fill="url(#roomGrad1)" rx="2"/>
+          <!-- Mountain in window -->
+          <polygon points="30,165 110,80 190,165" fill="#3d6b3a" opacity="0.8"/>
+          <polygon points="80,165 140,60 200,165" fill="#4a7a5a" opacity="0.7"/>
+          <polygon points="110,80 130,105 90,105" fill="white" opacity="0.8"/>
+          <rect x="30" y="155" width="200" height="15" fill="#2d4a2d"/>
+          <!-- Window frame -->
+          <rect x="30" y="30" width="200" height="140" fill="none" stroke="#a07050" stroke-width="6" rx="2"/>
+          <line x1="130" y1="30" x2="130" y2="170" stroke="#a07050" stroke-width="3"/>
+          <line x1="30" y1="100" x2="230" y2="100" stroke="#a07050" stroke-width="3"/>
+          <!-- Bed -->
+          <rect x="270" y="100" width="200" height="120" fill="#d4b896" rx="4"/>
+          <rect x="270" y="100" width="200" height="30" fill="#e8d5c0" rx="4"/>
+          <rect x="275" y="103" width="88" height="24" fill="white" rx="2" opacity="0.8"/>
+          <rect x="375" y="103" width="88" height="24" fill="white" rx="2" opacity="0.8"/>
+          <!-- Bedside lamp -->
+          <rect x="255" y="145" width="12" height="40" fill="#8a7060"/>
+          <polygon points="248,145 277,145 262,125" fill="#e8c87a"/>
+          <!-- Plants -->
+          <rect x="440" y="185" width="8" height="30" fill="#6a4030"/>
+          <ellipse cx="444" cy="175" rx="25" ry="22" fill="#4a7a3a"/>
+          <ellipse cx="432" cy="180" rx="18" ry="16" fill="#5a8a4a"/>
+          <!-- Floor -->
+          <rect x="0" y="220" width="500" height="60" fill="#c4a882"/>
+          <line x1="0" y1="240" x2="500" y2="240" stroke="#b89870" stroke-width="0.5" opacity="0.5"/>
+          <line x1="0" y1="260" x2="500" y2="260" stroke="#b89870" stroke-width="0.5" opacity="0.5"/>
+        </svg>
+        <div class="room-badge">Room 1 · The Peak View</div>
+      </div>
+      <div class="room-info">
+        <h3 class="room-name">The Peak View Room</h3>
+        <p class="room-desc">A thoughtfully designed room with a floor-to-ceiling view of the Himalayan range. Cosy double bed, wooden interiors, and morning light that hits just right.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">Mountain View</span>
+          <span class="amenity-tag">Attached Bath</span>
+          <span class="amenity-tag">Wi-Fi</span>
+          <span class="amenity-tag">Wardrobe</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <span class="price-num">₹4,500</span>
+            <span class="price-per">&nbsp;/ night · 2 guests</span>
+          </div>
+          <a href="#" class="btn-primary" onclick="openBooking('Room 1 – The Peak View');return false;">Book Room</a>
+        </div>
+      </div>
+    </div>
+    <!-- Room 2 -->
+    <div class="room-card">
+      <div class="room-visual">
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="roomGrad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#a8c8a0"/>
+              <stop offset="100%" stop-color="#5a9a6a"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="280" fill="#ede0cc"/>
+          <!-- Balcony doors -->
+          <rect x="20" y="20" width="240" height="180" fill="url(#roomGrad2)" rx="2"/>
+          <polygon points="20,195 140,100 260,195" fill="#3a6a4a" opacity="0.7"/>
+          <polygon points="60,195 130,70 200,195" fill="#4a7a5a" opacity="0.6"/>
+          <polygon points="130,70 155,100 105,100" fill="white" opacity="0.9"/>
+          <rect x="20" y="180" width="240" height="20" fill="#2a4a2a"/>
+          <!-- Sun -->
+          <circle cx="220" cy="50" r="25" fill="#fff5a0" opacity="0.9"/>
+          <!-- Door frame -->
+          <rect x="20" y="20" width="240" height="180" fill="none" stroke="#8a6040" stroke-width="5" rx="2"/>
+          <line x1="140" y1="20" x2="140" y2="200" stroke="#8a6040" stroke-width="4"/>
+          <!-- Seating area -->
+          <rect x="300" y="130" width="160" height="90" fill="#c4a882" rx="3"/>
+          <rect x="300" y="130" width="160" height="25" fill="#d8c0a0" rx="3"/>
+          <rect x="305" y="165" width="70" height="55" fill="#b8906a" rx="3"/>
+          <rect x="385" y="165" width="70" height="55" fill="#b8906a" rx="3"/>
+          <!-- Coffee table -->
+          <rect x="320" y="195" width="120" height="8" fill="#8a6040" rx="1"/>
+          <rect x="330" y="203" width="8" height="25" fill="#8a6040"/>
+          <rect x="420" y="203" width="8" height="25" fill="#8a6040"/>
+          <!-- Plant in corner -->
+          <rect x="455" y="205" width="6" height="25" fill="#6a4030"/>
+          <ellipse cx="458" cy="195" rx="22" ry="20" fill="#5a8a4a"/>
+          <!-- Floor -->
+          <rect x="0" y="228" width="500" height="52" fill="#b89870"/>
+        </svg>
+        <div class="room-badge">Room 2 · The Garden Suite</div>
+      </div>
+      <div class="room-info">
+        <h3 class="room-name">The Garden Suite</h3>
+        <p class="room-desc">Open onto a private garden view with the Himalayas as your backdrop. Twin or double configuration, perfect for friends or a couple seeking expansive green surroundings.</p>
+        <div class="room-amenities">
+          <span class="amenity-tag">Double/Twin</span>
+          <span class="amenity-tag">Garden View</span>
+          <span class="amenity-tag">Attached Bath</span>
+          <span class="amenity-tag">Wi-Fi</span>
+          <span class="amenity-tag">Reading Nook</span>
+        </div>
+        <div class="room-footer">
+          <div class="room-price">
+            <span class="price-num">₹4,000</span>
+            <span class="price-per">&nbsp;/ night · 2 guests</span>
+          </div>
+          <a href="#" class="btn-primary" onclick="openBooking('Room 2 – The Garden Suite');return false;">Book Room</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMON AREAS -->
+<div class="common-section">
+  <div class="common-inner">
+    <p class="section-label">Shared Spaces</p>
+    <h2 class="section-title">Your home<br><em>away from home</em></h2>
+    <div class="common-grid">
+      <div class="common-card">
+        <div class="common-icon">🍳</div>
+        <h3 class="common-title">Common Kitchen</h3>
+        <p class="common-desc">A fully equipped shared kitchen with gas stove, refrigerator, basic utensils, crockery, and pantry staples. Cook your own mountain meals or just chai — it's all yours to use.</p>
+      </div>
+      <div class="common-card">
+        <div class="common-icon">🛋️</div>
+        <h3 class="common-title">Mountain Lounge</h3>
+        <p class="common-desc">A cozy shared lounge with comfortable seating, books, board games, and panoramic windows. The perfect spot to unwind with a cup of chai after a day in the hills.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AVAILABILITY CALENDAR -->
+<div class="calendar-section" id="availability">
+  <div class="calendar-inner">
+    <div class="calendar-header">
+      <p class="section-label">Availability</p>
+      <h2 class="section-title">Check<br><em>open dates</em></h2>
+      <p style="color:#777;font-size:0.88rem;margin-top:0.5rem">Click an available date to begin your booking</p>
+    </div>
+    <div class="cal-controls">
+      <button class="cal-nav" onclick="changeMonth(-1)">&#8592;</button>
+      <div class="cal-month-label" id="cal-month-label">Loading...</div>
+      <button class="cal-nav" onclick="changeMonth(1)">&#8594;</button>
+    </div>
+    <div class="calendars-wrapper" id="cal-wrapper"></div>
+    <div class="cal-legend">
+      <div class="leg"><div class="leg-dot leg-avail"></div> Available</div>
+      <div class="leg"><div class="leg-dot leg-booked"></div> Booked</div>
+      <div class="leg"><div class="leg-dot leg-sel"></div> Selected</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip" id="contact">
+  <h3>Ready to escape the noise?</h3>
+  <p>Reach us directly — we're happy to help with queries, group bookings, or special requests</p>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;margin-bottom:2rem">
+    <div>
+      <p style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:0.3rem">Call / WhatsApp</p>
+      <a href="tel:9899400178" class="contact-phone" style="font-size:1.8rem;display:block;margin-bottom:0.2rem">+91 98994 00178</a>
+      <a href="tel:9899700128" class="contact-phone" style="font-size:1.8rem;display:block">+91 98997 00128</a>
+    </div>
+    <div>
+      <p style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);margin-bottom:0.3rem">Email Us</p>
+      <a href="mailto:abhinav@thesharnam.com" class="contact-phone" style="font-size:1.1rem;display:block;margin-bottom:0.3rem">abhinav@thesharnam.com</a>
+      <a href="mailto:neha@thesharnam.com" class="contact-phone" style="font-size:1.1rem;display:block">neha@thesharnam.com</a>
+    </div>
+  </div>
+  <a href="#" class="btn-primary" onclick="openBooking();return false;" style="font-size:0.85rem;padding:1rem 3rem">Book Your Stay Online</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">The Sharnam</div>
+  <p>Satpuli, Pauri Garhwal, Uttarakhand · 246487</p>
+  <p style="margin-top:0.5rem">
+    <a href="tel:9899400178" style="color:#777;text-decoration:none">+91 98994 00178</a>
+    &nbsp;|&nbsp;
+    <a href="tel:9899700128" style="color:#777;text-decoration:none">+91 98997 00128</a>
+  </p>
+  <p style="margin-top:0.3rem">
+    <a href="mailto:abhinav@thesharnam.com" style="color:#777;text-decoration:none">abhinav@thesharnam.com</a>
+    &nbsp;|&nbsp;
+    <a href="mailto:neha@thesharnam.com" style="color:#777;text-decoration:none">neha@thesharnam.com</a>
+  </p>
+  <p style="margin-top:1.5rem;font-size:0.7rem">© 2025 The Sharnam. All rights reserved.</p>
+</footer>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- BOOKING MODAL -->
+<!-- ══════════════════════════════════════════ -->
+<div class="modal-overlay" id="booking-modal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2>Reserve Your Stay</h2>
+        <p>The Sharnam · Satpuli, Uttarakhand</p>
+      </div>
+      <button class="modal-close" onclick="closeBooking()">✕</button>
+    </div>
+    <div class="modal-body">
+      <!-- Progress -->
+      <div class="booking-progress">
+        <div class="prog-step active" id="prog-1">① Dates &amp; Room</div>
+        <div class="prog-step" id="prog-2">② Guest Details</div>
+        <div class="prog-step" id="prog-3">③ Confirm</div>
+      </div>
+
+      <!-- PAGE 1: Dates & Room -->
+      <div class="booking-page active" id="bpage-1">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--pine);margin-bottom:1.2rem">Select your room &amp; dates</h3>
+        <div class="room-select-cards">
+          <div class="room-select-card chosen" onclick="selectRoom(this,'Room 1 – The Peak View', 4500)" id="rsc-1">
+            <div class="chosen-tick">✓</div>
+            <h4>The Peak View Room</h4>
+            <p>King Bed · Mountain View · Up to 2 guests</p>
+            <div class="rsc-price">₹4,500 / night</div>
+          </div>
+          <div class="room-select-card" onclick="selectRoom(this,'Room 2 – The Garden Suite', 4000)" id="rsc-2">
+            <div class="chosen-tick">✓</div>
+            <h4>The Garden Suite</h4>
+            <p>Double/Twin · Garden View · Up to 2 guests</p>
+            <div class="rsc-price">₹4,000 / night</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" id="checkin" onchange="updateSummaryPreview()" min="">
+          </div>
+          <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" id="checkout" onchange="updateSummaryPreview()" min="">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Number of Guests</label>
+          <select id="guests">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+          </select>
+        </div>
+        <div class="booking-summary" id="preview-summary" style="display:none">
+          <h4>Your Selection</h4>
+          <div class="sum-row"><span>Room</span><span id="prev-room">—</span></div>
+          <div class="sum-row"><span>Check-in</span><span id="prev-cin">—</span></div>
+          <div class="sum-row"><span>Check-out</span><span id="prev-cout">—</span></div>
+          <div class="sum-row"><span>Nights</span><span id="prev-nights">—</span></div>
+          <div class="sum-row sum-total"><span>Estimated Total</span><span id="prev-total">—</span></div>
+        </div>
+      </div>
+
+      <!-- PAGE 2: Guest Details -->
+      <div class="booking-page" id="bpage-2">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--pine);margin-bottom:1.2rem">Your details</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" id="fname" placeholder="Ravi">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" id="lname" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="email" placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Home City</label>
+          <input type="text" id="city" placeholder="Delhi / Gurgaon / Noida">
+        </div>
+        <div class="form-group">
+          <label>Government ID Type <span style="color:#c0392b">*</span></label>
+          <select id="idtype" required>
+            <option value="">Select ID type</option>
+            <option>Aadhaar Card</option>
+            <option>PAN Card</option>
+            <option>Passport</option>
+            <option>Driving License</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Upload Government ID Photo <span style="color:#c0392b">*</span></label>
+          <div class="id-upload-box" id="id-upload-box" onclick="document.getElementById('idphoto').click()">
+            <div class="id-upload-icon">🪪</div>
+            <div class="id-upload-text" id="id-upload-text">
+              <strong>Click to upload ID photo</strong><br>
+              <span>JPG, PNG or PDF · Max 5MB</span>
+            </div>
+            <div class="id-upload-preview" id="id-upload-preview" style="display:none">
+              <img id="id-preview-img" src="" alt="ID preview" style="display:none">
+              <div class="id-file-info" id="id-file-info"></div>
+              <button type="button" class="id-remove-btn" onclick="removeID(event)">✕ Remove</button>
+            </div>
+          </div>
+          <input type="file" id="idphoto" accept="image/*,application/pdf" style="display:none" onchange="handleIDUpload(event)">
+          <p class="id-upload-note">Required for check-in verification. Your ID is kept confidential.</p>
+        </div>
+        <div class="form-group">
+          <label>Special Requests / Notes</label>
+          <textarea id="notes" placeholder="Dietary needs, early check-in, celebration, etc."></textarea>
+        </div>
+      </div>
+
+      <!-- PAGE 3: Confirm + Pay -->
+      <div class="booking-page" id="bpage-3">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--pine);margin-bottom:1.2rem">Review &amp; pay</h3>
+
+        <div class="booking-summary">
+          <h4>Booking Summary</h4>
+          <div class="sum-row"><span>Property</span><span>The Sharnam, Satpuli</span></div>
+          <div class="sum-row"><span>Room</span><span id="conf-room">—</span></div>
+          <div class="sum-row"><span>Guest</span><span id="conf-guest">—</span></div>
+          <div class="sum-row"><span>Check-in</span><span id="conf-cin">—</span></div>
+          <div class="sum-row"><span>Check-out</span><span id="conf-cout">—</span></div>
+          <div class="sum-row"><span>Nights</span><span id="conf-nights">—</span></div>
+          <div class="sum-row"><span>Guests</span><span id="conf-guests">—</span></div>
+          <div class="sum-row" style="border-top:1px solid #ddd;margin-top:0.5rem;padding-top:0.5rem">
+          <div class="sum-row sum-total"><span>Total payable (100% advance)</span><span id="conf-total">—</span></div>
+        </div>
+
+        <!-- Cancellation policy -->
+        <div style="background:#fff8e1;border:1px solid #ffe082;border-radius:2px;padding:1rem 1.2rem;margin-bottom:1.2rem;font-size:0.82rem;color:#4a3800;line-height:1.7">
+          <strong style="display:block;margin-bottom:0.4rem">📋 Cancellation Policy</strong>
+          <div style="display:flex;flex-direction:column;gap:0.4rem">
+            <div>✅ <strong>Cancel 24+ hrs before check-in</strong> — 100% refund within 48–72 hours</div>
+            <div>⚠️ <strong>Cancel within 24 hrs of check-in</strong> — 50% refund within 48–72 hours</div>
+          </div>
+        </div>
+
+        <!-- Razorpay info -->
+        <div class="rzp-info-box">
+          <strong>100% advance · Secure payment via Razorpay</strong> — all major Indian payment methods accepted:
+          <div class="rzp-methods">
+            <span class="rzp-method-tag">UPI / GPay</span>
+            <span class="rzp-method-tag">PhonePe</span>
+            <span class="rzp-method-tag">Paytm</span>
+            <span class="rzp-method-tag">Debit Card</span>
+            <span class="rzp-method-tag">Credit Card</span>
+            <span class="rzp-method-tag">Net Banking</span>
+            <span class="rzp-method-tag">EMI</span>
+          </div>
+        </div>
+
+        <!-- Payment status feedback -->
+        <div class="payment-status-bar" id="pay-status-bar">
+          <span id="pay-status-msg">Processing payment…</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:0.8rem;margin-bottom:1.2rem">
+          <input type="checkbox" id="tos" style="width:auto">
+          <label for="tos" style="text-transform:none;letter-spacing:0;font-size:0.82rem;color:#555;cursor:pointer">I agree to the property's house rules and cancellation policy.</label>
+        </div>
+
+        <div class="rzp-secure-badge">256-bit SSL encryption · Powered by Razorpay · PCI-DSS compliant</div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="booking-page" id="bpage-success">
+        <div class="booking-success">
+          <div class="success-icon">🏔️</div>
+          <h3>Payment confirmed!</h3>
+          <p>Your stay at The Sharnam is officially reserved.</p>
+          <div class="conf-num" id="conf-number">HN-XXXX</div>
+          <div style="background:var(--cream);border:1px solid var(--warm);border-radius:2px;padding:1rem 1.5rem;text-align:left;margin:1rem auto;max-width:380px">
+            <div class="sum-row" style="margin-bottom:0.4rem"><span style="color:#888;font-size:0.8rem">Razorpay Payment ID</span><span style="font-size:0.8rem;font-weight:500" id="success-payment-id">—</span></div>
+            <div class="sum-row" style="margin-bottom:0.4rem"><span style="color:#888;font-size:0.8rem">Amount paid</span><span style="font-size:0.8rem;color:var(--pine);font-weight:500" id="success-paid-amt">—</span></div>
+            <div class="sum-row"><span style="color:#888;font-size:0.8rem">Balance</span><span style="font-size:0.8rem" id="success-balance">—</span></div>
+          </div>
+          <p>A WhatsApp confirmation will be sent to your number within 30 minutes.<br>See you in the mountains! 🌿</p>
+          <br>
+          <p style="font-size:0.8rem;color:#999">Questions? Call <a href="tel:9899400178" style="color:var(--pine)">+91 98994 00178</a> or <a href="tel:9899700128" style="color:var(--pine)">+91 98997 00128</a></p>
+          <br>
+          <button class="btn-primary" onclick="closeBooking()">Done</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="modal-footer" id="modal-footer">
+      <button class="btn-back" id="btn-back" onclick="prevPage()" style="visibility:hidden">&#8592; Back</button>
+      <div id="footer-right">
+        <button class="btn-next" id="btn-next" onclick="nextPage()">Continue &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('hamburger');
+    menu.classList.toggle('open');
+    btn.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+  }
+  // Close on outside tap
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('hamburger');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !btn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  // ── CALENDAR ──
+  const today = new Date();
+  let calYear = today.getFullYear();
+  let calMonth = today.getMonth();
+
+  // Demo: booked dates (room1 and room2 separately)
+  const bookedDates = {
+    room1: generateBooked([3,4,5,12,13,20,21,28,29]),
+    room2: generateBooked([6,7,8,14,15,22,23])
+  };
+
+  function generateBooked(days) {
+    const set = new Set();
+    const yr = today.getFullYear(), mo = today.getMonth();
+    days.forEach(d => {
+      const dt = new Date(yr, mo, today.getDate() + d - 1);
+      set.add(dt.toDateString());
+    });
+    return set;
+  }
+
+  function changeMonth(dir) {
+    calMonth += dir;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendars();
+  }
+
+  function renderCalendars() {
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('cal-month-label').textContent = months[calMonth] + ' ' + calYear;
+
+    const wrapper = document.getElementById('cal-wrapper');
+    wrapper.innerHTML = '';
+    wrapper.appendChild(buildCal('Room 1 – The Peak View', bookedDates.room1));
+    wrapper.appendChild(buildCal('Room 2 – The Garden Suite', bookedDates.room2));
+  }
+
+  function buildCal(roomName, booked) {
+    const div = document.createElement('div');
+    div.className = 'single-cal';
+
+    const title = document.createElement('div');
+    title.className = 'cal-room-name';
+    title.textContent = roomName;
+    div.appendChild(title);
+
+    const grid = document.createElement('div');
+    grid.className = 'cal-grid';
+
+    const days = ['S','M','T','W','T','F','S'];
+    days.forEach(d => {
+      const h = document.createElement('div');
+      h.className = 'cal-day-header'; h.textContent = d;
+      grid.appendChild(h);
+    });
+
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      const e = document.createElement('div');
+      e.className = 'cal-day empty';
+      grid.appendChild(e);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dt = new Date(calYear, calMonth, d);
+      const cell = document.createElement('div');
+      cell.textContent = d;
+
+      if (dt < today && dt.toDateString() !== today.toDateString()) {
+        cell.className = 'cal-day';
+        cell.style.color = '#ccc';
+      } else if (booked.has(dt.toDateString())) {
+        cell.className = 'cal-day booked';
+        cell.title = 'Not available';
+      } else {
+        cell.className = 'cal-day available';
+        if (dt.toDateString() === today.toDateString()) cell.classList.add('today');
+        cell.onclick = () => {
+          openBooking(roomName);
+          setTimeout(() => {
+            const checkin = document.getElementById('checkin');
+            checkin.value = dt.toISOString().split('T')[0];
+            updateSummaryPreview();
+          }, 300);
+        };
+      }
+      grid.appendChild(cell);
+    }
+
+    div.appendChild(grid);
+    return div;
+  }
+
+  renderCalendars();
+
+  // ── BOOKING MODAL ──
+  let currentPage = 1;
+  let selectedRoom = 'Room 1 – The Peak View';
+  let selectedPrice = 4500;
+  let currentNights = 1;
+
+  // ── IMPORTANT: Replace with your actual Razorpay Key ID from dashboard.razorpay.com ──
+  const RAZORPAY_KEY_ID = 'rzp_test_XXXXXXXXXXXXXXXX';
+
+  function openBooking(preRoom) {
+    if (preRoom) {
+      if (preRoom.includes('2') || preRoom.includes('Garden')) {
+        selectRoom(document.getElementById('rsc-2'), 'Room 2 – The Garden Suite', 4000);
+      } else {
+        selectRoom(document.getElementById('rsc-1'), 'Room 1 – The Peak View', 4500);
+      }
+    }
+    currentPage = 1;
+    showPage(1);
+    document.getElementById('booking-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setMinDates();
+    hidePayStatus();
+  }
+
+  function closeBooking() {
+    document.getElementById('booking-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('booking-modal')) closeBooking();
+  }
+
+  function setMinDates() {
+    const t = new Date();
+    const y = t.getFullYear(), m = String(t.getMonth()+1).padStart(2,'0'), d = String(t.getDate()).padStart(2,'0');
+    const todayStr = `${y}-${m}-${d}`;
+    document.getElementById('checkin').min = todayStr;
+    document.getElementById('checkout').min = todayStr;
+  }
+
+  function selectRoom(el, room, price) {
+    document.querySelectorAll('.room-select-card').forEach(c => c.classList.remove('chosen'));
+    el.classList.add('chosen');
+    selectedRoom = room;
+    selectedPrice = price;
+    updateSummaryPreview();
+  }
+
+  function updateSummaryPreview() {
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+    const box = document.getElementById('preview-summary');
+    if (!ci) return;
+
+    currentNights = co ? Math.max(1, Math.round((new Date(co) - new Date(ci)) / 86400000)) : 1;
+    const total = currentNights * selectedPrice;
+
+    document.getElementById('prev-room').textContent = selectedRoom;
+    document.getElementById('prev-cin').textContent = formatDate(ci);
+    document.getElementById('prev-cout').textContent = co ? formatDate(co) : '—';
+    document.getElementById('prev-nights').textContent = currentNights + (currentNights === 1 ? ' night' : ' nights');
+    document.getElementById('prev-total').textContent = '₹' + total.toLocaleString('en-IN');
+    box.style.display = 'block';
+
+    if (ci) document.getElementById('checkout').min = new Date(new Date(ci).getTime() + 86400000).toISOString().split('T')[0];
+  }
+
+  function formatDate(d) {
+    if (!d) return '—';
+    const dt = new Date(d);
+    return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  // ── PAYMENT: always 100% full advance ──
+  function updatePayButton(amount) {
+    const fr = document.getElementById('footer-right');
+    fr.innerHTML = `
+      <button class="btn-pay" id="btn-pay-now" onclick="launchRazorpay()">
+        <span class="rzp-logo-inline">rzp</span>
+        Pay ₹${amount.toLocaleString('en-IN')} securely
+        <span class="spinner" id="pay-spinner"></span>
+      </button>`;
+  }
+
+  function showPage(n) {
+    document.querySelectorAll('.booking-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.prog-step').forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i + 1 < n) s.classList.add('done');
+      if (i + 1 === n) s.classList.add('active');
+    });
+
+    const isSuccess = n === 'success';
+    const pageId = isSuccess ? 'bpage-success' : 'bpage-' + n;
+    document.getElementById(pageId).classList.add('active');
+
+    const footer = document.getElementById('modal-footer');
+    const back = document.getElementById('btn-back');
+    const fr = document.getElementById('footer-right');
+
+    if (isSuccess) {
+      footer.style.display = 'none';
+      return;
+    }
+
+    footer.style.display = 'flex';
+    back.style.visibility = n > 1 ? 'visible' : 'hidden';
+
+    if (n === 3) {
+      const fullAmt = currentNights * selectedPrice;
+      fr.innerHTML = `
+        <button class="btn-pay" id="btn-pay-now" onclick="launchRazorpay()">
+          <span class="rzp-logo-inline">rzp</span>
+          Pay ₹${fullAmt.toLocaleString('en-IN')} securely
+          <span class="spinner" id="pay-spinner"></span>
+        </button>`;
+    } else {
+      fr.innerHTML = `<button class="btn-next" onclick="nextPage()">Continue &#8594;</button>`;
+    }
+    currentPage = n;
+  }
+
+  function nextPage() {
+    if (currentPage === 1) {
+      const ci = document.getElementById('checkin').value;
+      const co = document.getElementById('checkout').value;
+      if (!ci || !co) { alert('Please select both check-in and check-out dates.'); return; }
+      if (new Date(co) <= new Date(ci)) { alert('Check-out must be after check-in.'); return; }
+      fillConfirmPage();
+      showPage(2);
+    } else if (currentPage === 2) {
+      const fn = document.getElementById('fname').value.trim();
+      const ln = document.getElementById('lname').value.trim();
+      const em = document.getElementById('email').value.trim();
+      const ph = document.getElementById('phone').value.trim();
+      if (!fn || !ln || !em || !ph) { alert('Please fill in all required fields.'); return; }
+      fillConfirmPage();
+      showPage(3);
+    }
+  }
+
+  function prevPage() {
+    if (currentPage > 1) showPage(currentPage - 1);
+  }
+
+  function fillConfirmPage() {
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+    currentNights = Math.round((new Date(co) - new Date(ci)) / 86400000);
+    const fn = document.getElementById('fname').value;
+    const ln = document.getElementById('lname').value;
+
+    document.getElementById('conf-room').textContent = selectedRoom;
+    document.getElementById('conf-guest').textContent = (fn || '—') + ' ' + (ln || '');
+    document.getElementById('conf-cin').textContent = formatDate(ci);
+    document.getElementById('conf-cout').textContent = formatDate(co);
+    document.getElementById('conf-nights').textContent = currentNights + (currentNights === 1 ? ' night' : ' nights');
+    document.getElementById('conf-guests').textContent = document.getElementById('guests').value + ' guest(s)';
+    document.getElementById('conf-total').textContent = '₹' + (currentNights * selectedPrice).toLocaleString('en-IN');
+  }
+
+  // ── RAZORPAY INTEGRATION ──
+  function launchRazorpay() {
+    if (!document.getElementById('tos').checked) {
+      alert('Please agree to the house rules before proceeding to payment.');
+      return;
+    }
+
+    const fullAmt = currentNights * selectedPrice;
+    const amountPaise = fullAmt * 100; // Razorpay uses smallest currency unit (paise)
+
+    const confNum = 'HN-' + Math.floor(1000 + Math.random() * 9000);
+    const guestName = (document.getElementById('fname').value + ' ' + document.getElementById('lname').value).trim();
+    const guestEmail = document.getElementById('email').value.trim();
+    const guestPhone = document.getElementById('phone').value.trim().replace(/\D/g, '').slice(-10);
+    const ci = document.getElementById('checkin').value;
+    const co = document.getElementById('checkout').value;
+
+    setPayLoading(true);
+    showPayStatus('Opening Razorpay checkout…', 'pending');
+
+    // ── Razorpay options ──
+    // NOTE: In production, create the order server-side using Razorpay Orders API
+    // and pass the order_id here. The amount and currency must be set server-side.
+    const options = {
+      key: RAZORPAY_KEY_ID,
+      amount: amountPaise,
+      currency: 'INR',
+      name: 'The Sharnam',
+      description: `${selectedRoom} · ${formatDate(ci)} → ${formatDate(co)} (${currentNights} night${currentNights > 1 ? 's' : ''})`,
+      image: '', // Add your logo URL here
+      // order_id: 'order_XXXXXXX', // Add server-generated order ID in production
+      prefill: {
+        name: guestName,
+        email: guestEmail,
+        contact: '+91' + guestPhone
+      },
+      notes: {
+        booking_ref: confNum,
+        room: selectedRoom,
+        checkin: ci,
+        checkout: co,
+        pay_mode: '100% Advance',
+        cancellation_policy: 'Cancel 24+ hrs before check-in: 100% refund in 48-72 hrs | Cancel within 24 hrs: 50% refund in 48-72 hrs'
+      },
+      theme: {
+        color: '#2d4a2d',
+        backdrop_color: 'rgba(10,20,10,0.85)'
+      },
+      modal: {
+        ondismiss: function() {
+          setPayLoading(false);
+          showPayStatus('Payment cancelled. You can try again.', 'failed');
+        }
+      },
+      handler: function(response) {
+        // Called on successful payment
+        // response.razorpay_payment_id — save this server-side
+        // response.razorpay_order_id   — for order verification
+        // response.razorpay_signature  — verify server-side with your secret
+        setPayLoading(false);
+        onPaymentSuccess(response, confNum, fullAmt);
+      }
+    };
+
+    try {
+      const rzp = new Razorpay(options);
+      rzp.on('payment.failed', function(resp) {
+        setPayLoading(false);
+        showPayStatus('Payment failed: ' + (resp.error.description || 'Please try again.'), 'failed');
+      });
+      rzp.open();
+    } catch(e) {
+      setPayLoading(false);
+      showPayStatus('Could not open payment window. Please check your internet connection.', 'failed');
+    }
+  }
+
+  function onPaymentSuccess(response, confNum, paidAmt) {
+    document.getElementById('conf-number').textContent = confNum;
+    document.getElementById('success-payment-id').textContent = response.razorpay_payment_id || 'N/A';
+    document.getElementById('success-paid-amt').textContent = '₹' + paidAmt.toLocaleString('en-IN');
+    document.getElementById('success-balance').textContent = 'Fully paid — nothing due on arrival';
+    showPage('success');
+
+    // Collect booking details
+    const guestName   = (document.getElementById('fname').value + ' ' + document.getElementById('lname').value).trim();
+    const guestEmail  = document.getElementById('email').value.trim();
+    const guestPhone  = document.getElementById('phone').value.trim().replace(/\D/g,'').slice(-10);
+    const ci          = document.getElementById('checkin').value;
+    const co          = document.getElementById('checkout').value;
+    const nights      = currentNights;
+    const payId       = response.razorpay_payment_id || 'N/A';
+
+    // ── 1. WhatsApp message to guest ──
+    const waMsg = encodeURIComponent(
+`🏔️ *The Sharnam — Booking Confirmed!*
+
+Hello ${guestName}! Your stay is confirmed. Here are your details:
+
+📋 *Booking Ref:* ${confNum}
+🛏️ *Room:* ${selectedRoom}
+📅 *Check-in:* ${formatDate(ci)}
+📅 *Check-out:* ${formatDate(co)}
+🌙 *Nights:* ${nights}
+💳 *Amount Paid:* ₹${paidAmt.toLocaleString('en-IN')} (100% advance)
+🔖 *Payment ID:* ${payId}
+
+*Cancellation Policy:*
+• Cancel 24+ hrs before check-in → 100% refund in 48–72 hrs
+• Cancel within 24 hrs → 50% refund in 48–72 hrs
+
+For any queries, call us:
+📞 +91 98994 00178 | +91 98997 00128
+
+See you in the mountains! 🌿`
+    );
+
+    // Open WhatsApp to guest's number (after short delay so success screen shows first)
+    if (guestPhone.length === 10) {
+      setTimeout(() => {
+        window.open('https://wa.me/91' + guestPhone + '?text=' + waMsg, '_blank');
+      }, 1200);
+    }
+
+    // ── 2. Email to guest via mailto ──
+    const emailSubject = encodeURIComponent(`Booking Confirmed — ${confNum} | The Sharnam, Satpuli`);
+    const emailBody = encodeURIComponent(
+`Dear ${guestName},
+
+Your booking at The Sharnam, Satpuli is confirmed!
+
+Booking Reference: ${confNum}
+Room: ${selectedRoom}
+Check-in: ${formatDate(ci)}
+Check-out: ${formatDate(co)}
+Nights: ${nights}
+Amount Paid: Rs.${paidAmt.toLocaleString('en-IN')} (100% advance)
+Razorpay Payment ID: ${payId}
+
+Cancellation Policy:
+- Cancel 24+ hours before check-in: 100% refund within 48-72 hours
+- Cancel within 24 hours of check-in: 50% refund within 48-72 hours
+
+For any queries, reach us at:
+Email: abhinav@thesharnam.com | neha@thesharnam.com
+Phone: +91 98994 00178 | +91 98997 00128
+
+We look forward to hosting you!
+
+Warm regards,
+Team The Sharnam`
+    );
+
+    // Mailto sends email from guest's own email client — cc's both property contacts
+    setTimeout(() => {
+      window.location.href = `mailto:${guestEmail}?cc=abhinav@thesharnam.com,neha@thesharnam.com&subject=${emailSubject}&body=${emailBody}`;
+    }, 2800);
+  }
+
+  // ── WHATSAPP BALLOON ──
+  let waOpen = false;
+
+  function toggleWA() {
+    waOpen = !waOpen;
+    document.getElementById('wa-chat-box').classList.toggle('open', waOpen);
+    document.getElementById('wa-notif').style.display = waOpen ? 'none' : 'none'; // hide after first open
+    if (waOpen) {
+      document.getElementById('wa-notif').style.display = 'none';
+      document.getElementById('wa-input').focus();
+      // Set time
+      const now = new Date();
+      document.getElementById('wa-time').textContent =
+        now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+  }
+
+  function sendWA() {
+    const input = document.getElementById('wa-input');
+    const msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+    // Open WhatsApp with the typed message — default to first property number
+    const waNum = '919899400178';
+    const encoded = encodeURIComponent(msg);
+    window.open('https://wa.me/' + waNum + '?text=' + encoded, '_blank');
+  }
+
+  // Show notification badge after 3 seconds
+  setTimeout(() => {
+    if (!waOpen) document.getElementById('wa-notif').style.display = 'flex';
+  }, 3000);
+
+  function setPayLoading(loading) {
+    const btn = document.getElementById('btn-pay-now');
+    const spinner = document.getElementById('pay-spinner');
+    if (!btn) return;
+    btn.disabled = loading;
+    if (spinner) spinner.style.display = loading ? 'block' : 'none';
+    btn.querySelector('span:nth-child(2)').textContent = loading ? 'Opening checkout…' : btn.getAttribute('data-label') || btn.querySelector('span:nth-child(2)').textContent;
+  }
+
+  function showPayStatus(msg, type) {
+    const bar = document.getElementById('pay-status-bar');
+    const msgEl = document.getElementById('pay-status-msg');
+    if (!bar || !msgEl) return;
+    msgEl.innerHTML = msg + ' <span class="conf-tag ' + (type || '') + '">' + (type === 'pending' ? 'In progress' : type === 'failed' ? 'Failed' : 'Done') + '</span>';
+    bar.classList.add('visible');
+  }
+
+  function hidePayStatus() {
+    const bar = document.getElementById('pay-status-bar');
+    if (bar) bar.classList.remove('visible');
+  }
+</script>
+
+<!-- WHATSAPP BALLOON -->
+<div class="wa-balloon" id="wa-balloon">
+  <div class="wa-chat-box" id="wa-chat-box">
+    <div class="wa-chat-header">
+      <div class="wa-avatar">🏔️</div>
+      <div class="wa-chat-header-info">
+        <strong>The Sharnam</strong>
+        <span>🟢 Typically replies instantly</span>
+      </div>
+      <button class="wa-chat-close" onclick="toggleWA()" aria-label="Close">✕</button>
+    </div>
+    <div class="wa-chat-body">
+      <div class="wa-bubble">
+        👋 Hi there! Welcome to <strong>The Sharnam</strong>, Satpuli.<br><br>
+        How can we help you? Ask us about availability, rooms, or anything else — we'd love to host you! 🌿
+        <div class="wa-bubble-time" id="wa-time"></div>
+      </div>
+    </div>
+    <div class="wa-chat-input-row">
+      <input class="wa-chat-input" id="wa-input" type="text" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendWA()">
+      <button class="wa-send-btn" onclick="sendWA()" aria-label="Send">➤</button>
+    </div>
+  </div>
+  <button class="wa-fab" id="wa-fab" onclick="toggleWA()" aria-label="Chat on WhatsApp">
+    <div class="wa-fab-pulse"></div>
+    <div class="wa-notif" id="wa-notif">1</div>
+    <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 1C7.716 1 1 7.716 1 16c0 2.628.67 5.1 1.843 7.258L1 31l7.94-1.822A14.94 14.94 0 0016 31c8.284 0 15-6.716 15-15S24.284 1 16 1zm0 27.2a12.14 12.14 0 01-6.185-1.69l-.443-.263-4.714 1.082 1.112-4.587-.29-.47A12.14 12.14 0 013.8 16C3.8 9.262 9.262 3.8 16 3.8S28.2 9.262 28.2 16 22.738 28.2 16 28.2zm6.65-9.08c-.364-.182-2.154-1.063-2.488-1.185-.333-.121-.576-.182-.818.183-.242.364-.94 1.184-1.152 1.427-.212.242-.424.272-.788.09-.364-.181-1.537-.567-2.927-1.808-1.082-.966-1.812-2.16-2.025-2.524-.212-.364-.022-.56.16-.741.163-.163.364-.424.546-.637.182-.212.242-.364.363-.606.122-.242.061-.455-.03-.637-.091-.182-.818-1.972-1.12-2.7-.295-.71-.595-.613-.818-.625l-.697-.012c-.242 0-.636.09-.97.455-.333.364-1.272 1.244-1.272 3.033 0 1.79 1.303 3.52 1.484 3.762.182.242 2.564 3.914 6.213 5.49.869.375 1.547.599 2.075.766.872.277 1.665.238 2.292.144.699-.104 2.154-.88 2.458-1.73.303-.85.303-1.578.212-1.73-.09-.151-.333-.242-.697-.424z"/>
+    </svg>
+  </button>
+</div>
+
+</body>
+</html>
